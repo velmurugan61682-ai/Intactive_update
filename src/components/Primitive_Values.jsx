@@ -1,45 +1,88 @@
-import React, { useState } from 'react'
+import React, { useState } from "react";
 
-const Primitive_Values = () => {
-    const[count,setcount]=useState(0)
-    const handlecount=()=>{
-        setcount(count+1)
-    }
-    const[string,setstring]=useState("vel")
-    const handlestring=()=>{
-        setstring("murugan")
-    }
-    const [isOn,setIsOn] = useState(false);
+const Primitive_Values=()=>{
+  // NUMBER
+  const [count, setCount]=useState(0);
+
+  const handleClick=() =>{
+    setCount((prev)=>prev+1);
+  };
+
+  // STRING
+  const [name, setName]=useState("");
+  const [submittedName, setSubmittedName]=useState("");
+
+  // onChange
+  const handleChange =(e)=>{
+    setName(e.target.value);
+  };
+
+  // onSubmit
+  const handleSubmit=(e)=>{
+    e.preventDefault();
+    setSubmittedName(name);
+    setName("");
+  };
+
+  // BOOLEAN
+  const[isOn,setIsOn] =useState(false);
+
   return (
     <>
-    <div className=' bg-gray-600 text-white font-bold h-40 gap-5 flex flex-col items-center'>
-        <h1 className='flex-col'>Primitive values in useState()</h1>
-        <div className=''>
-            <h1 className='bg-black w-20 rounded-2xl p-1'>NUMBER</h1>
-            <h1 > count:{count}</h1>
-            <button onClick={handlecount} className='bg-white rounded-2xl p-2 text-black'>click increament</button>
-        </div>
-    </div>
-    <div className=' bg-red-500 p-5 text-white font-bold h-40 gap-5 flex flex-col items-center'>
-        <div className=''>
-            <h1 className='bg-black w-20 rounded-2xl p-3'>strings</h1>
-            <h1 > name:{string}</h1>
-            <button onClick={handlestring} className='bg-white rounded-2xl p-2 text-black'>click increament</button>
-        </div>
-    </div>
-    <div className=' bg-black p-5 text-white font-bold h-40 gap-5 flex flex-col items-center'>
-        <div>
-            <h1 className='bg-white w-20 rounded-2xl p-3 text-black'>boolean</h1>
-             
-            <p> current:{isOn ? "ON" : "OFF"}</p>
-            <button onClick={()=>setIsOn(!isOn)} className='bg-white rounded-2xl p-2 text-black'>click increament</button>
-        </div>
-        
-    </div>
-    
-    
-    </>
-  )
-}
+      {/* NUMBER – onClick */}
+      <div className="bg-gray-600 text-white font-bold p-4 flex flex-col items-center gap-3">
+        <h1>Primitive Values (useState)</h1>
 
-export default Primitive_Values 
+        <h2 className="bg-black px-3 rounded">NUMBER</h2>
+        <p>Count: {count}</p>
+
+        <button
+          onClick={handleClick}
+          className="bg-white text-black px-4 py-2 rounded"
+        >
+          Increment (onClick)
+        </button>
+      </div>
+
+      {/* STRING – onChange + onSubmit */}
+      <div className="bg-red-500 text-white font-bold p-4 flex flex-col items-center gap-3">
+        <h2 className="bg-black px-3 rounded">STRING</h2>
+
+        <form onSubmit={handleSubmit} className="flex gap-2">
+          <input
+            type="text"
+            value={name}
+            onChange={handleChange}
+            placeholder="Enter name"
+            className="text-black px-2 rounded"
+          />
+
+          <button
+            type="submit"
+            className="bg-white text-black px-3 rounded"
+          >
+            Submit (onSubmit)
+          </button>
+        </form>
+
+        <p>Submitted Name: {submittedName}</p>
+      </div>
+
+      {/* BOOLEAN – onClick */}
+      <div className="bg-black text-white font-bold p-4 flex flex-col items-center gap-3">
+        <h2 className="bg-white text-black px-3 rounded">BOOLEAN</h2>
+
+        <p>Status: {isOn ? "ON" : "OFF"}</p>
+
+        <button
+          onClick={()=>setIsOn((prev)=>!prev)}
+          className="bg-white text-black px-4 py-2 rounded"
+        >
+          Toggle (onClick)
+        </button>
+      </div>
+    </>
+  );
+};
+
+export default Primitive_Values;
