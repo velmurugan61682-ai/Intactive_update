@@ -8,9 +8,11 @@ const Nav = () => {
     <div className="bg-gray-700 p-2 font-bold rounded-2xl">
     Logo
     </div>
-    <div className="flex gap-40 ml-280 ">
+    <div className="flex gap-15 ml-200 ">
       <Link to='./' className="bg-gray-700 p-2 font-bold rounded-2xl">HOME</Link>
       <Link to='/intactive' className="bg-gray-700 p-2 font-bold rounded-2xl">Intactive</Link>
+      <Link to='/Primitive_Values' className="bg-gray-700 p-2 font-bold rounded-2xl">Primitive_Values</Link>
+      <Link to='/Non_Primitive_Values' className="bg-gray-700 p-2 font-bold rounded-2xl">Non_Primitive_Values</Link>
 
     </div>
   </div>
